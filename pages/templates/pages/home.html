@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Django</title>
+    <!-- Google Fonts: Outfit & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --card-bg: rgba(17, 24, 39, 0.7);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --text-primary: #f3f4f6;
+            --text-secondary: #9ca3af;
+            --accent-primary: #4f46e5;
+            --accent-glow: rgba(79, 70, 229, 0.4);
+            --gradient-1: #818cf8;
+            --gradient-2: #34d399;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Ambient background blobs */
+        .blob {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            filter: blur(120px);
+            z-index: 0;
+            opacity: 0.35;
+            pointer-events: none;
+        }
+
+        .blob-1 {
+            background: var(--accent-primary);
+            top: -10%;
+            left: -10%;
+            animation: float-slow 20s infinite alternate;
+        }
+
+        .blob-2 {
+            background: #10b981;
+            bottom: -10%;
+            right: -10%;
+            animation: float-slow 25s infinite alternate-reverse;
+        }
+
+        @keyframes float-slow {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(50px, 30px) scale(1.1); }
+            100% { transform: translate(-30px, -50px) scale(0.9); }
+        }
+
+        .container {
+            width: 90%;
+            max-width: 720px;
+            z-index: 1;
+            padding: 2rem 0;
+        }
+
+        /* Glassmorphism Card */
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 3.5rem 2.5rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), 
+                        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            text-align: center;
+            animation: slide-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        @keyframes slide-up {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .logo-container {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, rgba(79, 70, 229, 0.1), rgba(16, 185, 129, 0.1));
+            border: 1.5px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            transition: transform 0.4s ease, border-color 0.4s ease;
+        }
+
+        .logo-container:hover {
+            transform: rotate(10deg) scale(1.05);
+            border-color: var(--gradient-2);
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: 800;
+            font-family: 'Outfit', sans-serif;
+            background: linear-gradient(135deg, var(--gradient-1), var(--gradient-2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 3rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 1.2rem;
+            line-height: 1.15;
+            background: linear-gradient(to right, #ffffff, #e5e7eb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            font-size: 1.15rem;
+            line-height: 1.6;
+            color: var(--text-secondary);
+            margin-bottom: 2.5rem;
+            max-width: 580px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Features List */
+        .features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.25rem;
+            margin-bottom: 3rem;
+            text-align: left;
+        }
+
+        @media (max-width: 600px) {
+            .features {
+                grid-template-columns: 1fr;
+            }
+            .card {
+                padding: 2.5rem 1.5rem;
+            }
+            h1 {
+                font-size: 2.25rem;
+            }
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            padding: 1.25rem;
+            border-radius: 16px;
+            transition: transform 0.3s ease, background 0.3s ease, border-color 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .feature-icon {
+            color: var(--gradient-2);
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .feature-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 0.25rem;
+        }
+
+        .feature-desc {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            line-height: 1.4;
+        }
+
+        .cta-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--accent-primary), #6366f1);
+            color: white;
+            text-decoration: none;
+            padding: 0.9rem 2.2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 9999px;
+            box-shadow: 0 10px 20px var(--accent-glow);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 28px rgba(79, 70, 229, 0.5);
+            opacity: 0.95;
+        }
+
+        .cta-btn:active {
+            transform: translateY(1px);
+        }
+
+        .card-btn {
+            display: inline-block;
+            align-self: flex-start;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            font-size: 0.85rem;
+            font-weight: 500;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+            margin-top: auto;
+            text-align: center;
+        }
+
+        .card-btn:hover {
+            background: var(--gradient-2);
+            border-color: var(--gradient-2);
+            color: #0b0f19;
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+<body>
+    <!-- Ambient background glows -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+
+    <div class="container">
+        <main class="card">
+            <div class="logo-container">
+                <span class="logo">dj</span>
+            </div>
+            
+            <h1>Django is Ready.</h1>
+            <p class="subtitle">
+                Welcome to your newly bootstrapped web application. This page is served directly by Django views and styled with modern design patterns, ambient glows, and responsive aesthetics.
+            </p>
+
+            <div class="features">
+                <div class="feature-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+                    <div>
+                        <div class="feature-icon">⚡</div>
+                        <div class="feature-title">Rapid Development</div>
+                        <div class="feature-desc" style="margin-bottom: 1rem;">Django was designed to help developers take applications from concept to completion as quickly as possible.</div>
+                    </div>
+                    <a href="/rapid-dev/" class="card-btn">Try Rapid Dev</a>
+                </div>
+                <div class="feature-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+                    <div>
+                        <div class="feature-icon">🔒</div>
+                        <div class="feature-title">Reassuringly Secure</div>
+                        <div class="feature-desc" style="margin-bottom: 1rem;">Helps developers avoid common security mistakes (SQL injection, XSS, CSRF, clickjacking).</div>
+                    </div>
+                    <a href="/secure/" class="card-btn">Try Secure Page</a>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🚀</div>
+                    <div class="feature-title">Exceedingly Scalable</div>
+                    <div class="feature-desc">Some of the busiest sites on the web use Django to meet their heavy traffic demands.</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🛠️</div>
+                    <div class="feature-title">Fully Loaded</div>
+                    <div class="feature-desc">Includes dozens of extras out-of-the-box (auth, admin panel, session management).</div>
+                </div>
+            </div>
+
+            <a href="https://docs.djangoproject.com/en/6.0/" class="cta-btn" target="_blank">Explore Documentation</a>
+        </main>
+    </div>
+</body>
+</html>
